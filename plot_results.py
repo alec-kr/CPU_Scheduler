@@ -1,4 +1,4 @@
-"""Create comparison graphs from the experiment summary."""
+#create comparison graphs from the experiment summary
 import argparse
 import csv
 from pathlib import Path

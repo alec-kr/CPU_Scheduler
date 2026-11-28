@@ -1,4 +1,4 @@
-"""CIS 578: batch comparison using the existing CPU scheduler."""
+# for batch comparison
 import argparse
 import csv
 import random
@@ -28,8 +28,8 @@ def generate_workload(workload, count, seed):
 
 
 def count_switches(chart):
-    # Count direct changes between distinct processes, including after completion.
-    # Do not count idle transitions, first dispatch, or consecutive slices of one PID.
+    # Count direct changes between distinct processes, including after completion
+    # Do not count idle transitions, first dispatch, or consecutive slices of one PID
     switches = 0
     for i in range(1, len(chart)):
         previous = chart[i - 1]
@@ -43,7 +43,7 @@ def count_switches(chart):
 
 def simulate(workload, algorithm):
     scheduler = CPUScheduler()
-    # The original scheduler changes Process objects, so create new ones each run.
+    # The original scheduler changes Process objects, so create new ones each run
     for pid, arrival, burst in workload:
         scheduler.add_process(Process(pid, arrival, burst))
     if algorithm == 'FCFS':
@@ -54,7 +54,7 @@ def simulate(workload, algorithm):
         chart = scheduler.round_robin(int(algorithm.split('-')[1]))
 
     metrics = scheduler.calculate_metrics()
-    # Elapsed simulated time from t=0 to final completion, including idle time.
+    # Elapsed simulated time from t=0 to final completion, including idle time
     metrics['Throughput'] = len(workload) / scheduler.current_time
     metrics['Context Switches'] = count_switches(chart)
     return metrics, chart, scheduler.processes
@@ -99,6 +99,7 @@ def run_experiments(count, trials, base_seed, output):
     print('Completed', len(rows), 'simulations. Results saved to', output)
 
 
+#retest args
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='CPU scheduling experiments')
     parser.add_argument('--processes', type=int, default=50)
