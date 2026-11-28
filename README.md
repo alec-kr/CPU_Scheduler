@@ -1,156 +1,117 @@
-A comprehensive educational tool for simulating and visualizing various CPU scheduling algorithms with an intuitive graphical interface.
-Features
+# Comparison of CPU Scheduling Algorithms
 
-Multiple Scheduling Algorithms:
+CIS 578 – Advanced Operating Systems  
+University of Michigan-Dearborn  
+Alec Ramdhan and Nehasai Kothapally
 
-First-Come-First-Serve (FCFS)
-Shortest Job First (SJF) - both preemptive and non-preemptive
-Priority Scheduling - both preemptive and non-preemptive
-Round Robin with configurable time quantum
+## Overview
 
+This project compares the performance of First-Come, First-Served (FCFS), non-preemptive Shortest Job First (SJF), and Round Robin (RR) under different workload conditions. It uses the existing [CPU_Scheduler](https://github.com/Asmit03/CPU_Scheduler) repository as the baseline implementation.
 
-Interactive Visualization:
+The original scheduler and graphical user interface were retained. Additional Python scripts were developed to automatically generate workloads, run repeated simulations, calculate additional performance metrics, and export the results for comparison.
 
-Color-coded Gantt charts for visualizing process execution
-Real-time performance metrics calculation
-Clear representation of CPU idle time
+## Requirements
 
+- Python 3
+- Tkinter
+- Matplotlib
+- NumPy
+- Pandas
 
-Process Management:
+Install the Python dependencies:
 
-Add custom processes with unique IDs
-Configure arrival time, burst time, and priority
-Organized process table view
+```bash
+python -m pip install matplotlib numpy pandas
+```
 
+Tkinter is included with many Python installations. On Ubuntu or Debian, install it separately if required:
 
-Performance Metrics:
+```bash
+sudo apt install python3-tk
+```
 
-Average Waiting Time
-Average Turnaround Time
-Average Response Time
+## Running the Project
 
+Run the following commands from the repository directory.
 
-Screenshots
+### Run the experiments
 
-![Screenshot 2025-04-18 215657](https://github.com/user-attachments/assets/47f6a4f8-74e6-4ecf-afb8-d5a560afdfaf)
-![Screenshot 2025-04-18 215537](https://github.com/user-attachments/assets/66b14160-d310-48fb-831f-1b676c8fe695)
-![Screenshot 2025-04-18 215606](https://github.com/user-attachments/assets/934006d1-d696-488a-b5db-6074d01bb9e7)
+```bash
+python experiments.py
+```
 
-Requirements
+### Generate the graphs
 
-Python 3.x
-Tkinter (usually included with Python)
-Matplotlib
-NumPy
-Pandas
+```bash
+python plot_results.py
+```
 
-Installation
+The results and graphs are saved in the `results/` directory. Running the experiments again replaces the CSV files in the selected output directory.
 
-Clone this repository:
-git clone https://github.com/Asmit03/CPU_Scheduler.git
-cd CPU_Scheduler
+### Run the original GUI
 
-Install the required dependencies:
-pip install matplotlib numpy pandas tkinter
+```bash
+python project.py
+```
 
-Run the simulator:
-python cpu_scheduler.py
+The original GUI supports FCFS, preemptive and non-preemptive SJF, preemptive and non-preemptive Priority Scheduling, and Round Robin. Only FCFS, non-preemptive SJF, and Round Robin are used in the automated experiments.
 
+## Experimental Setup
 
-How to Use
+| Parameter | Default value |
+| --- | --- |
+| Processes per trial | 50 |
+| Trials per workload | 100 |
+| Arrival times | 0–100 time units |
+| Short-burst workload | Burst times between 1 and 5 |
+| CPU-heavy workload | Burst times between 8 and 20 |
+| Mixed workload | Half short and half long bursts |
+| Round Robin quantum | 2, 4, and 8 |
+| Starting random seed | 42 |
+| Total simulations | 1,500 |
 
-Select a Scheduling Algorithm:
+Each workload is generated once per trial and passed to all five scheduling configurations. Fixed random seeds are used so that the experiments can be reproduced. New process objects are created for each simulation to prevent one algorithm from affecting the input of another.
 
-Choose between FCFS, SJF, Priority, or Round Robin
-For SJF and Priority, you can toggle between preemptive and non-preemptive modes
-For Round Robin, specify the time quantum
+The number of processes, trials, starting seed, and output directory can also be changed. For example:
 
+```bash
+python experiments.py --processes 10 --trials 5 --seed 42 --output small_results
+python plot_results.py --output small_results
+```
 
-Add Processes:
+## Performance Metrics
 
-Enter a unique Process ID
-Specify Arrival Time (when the process enters the system)
-Enter Burst Time (CPU execution time needed)
-Set Priority value (lower number means higher priority, used only for Priority scheduling)
-Click "Add Process"
+- **Waiting time:** Time spent waiting for the CPU.
+- **Turnaround time:** Time between process arrival and completion.
+- **Response time:** Time between process arrival and first execution.
+- **Throughput:** Number of completed processes divided by total simulated time from time zero.
+- **Context switches:** Number of direct transitions between different processes, including transitions after completion. Initial dispatch, idle transitions, and consecutive slices of the same process are excluded.
 
+## Repository Files
 
-Run the Simulation:
+| File | Description |
+| --- | --- |
+| `project.py` | Original CPU scheduler and GUI |
+| `experiments.py` | Workload generation, repeated simulations, metrics and CSV export |
+| `plot_results.py` | Generates comparison graphs |
+| `EXPERIMENTS.md` | Additional details on the experimental methodology |
+| `results/workloads.csv` | Generated processes and random seeds |
+| `results/trial_results.csv` | Results of each individual simulation |
+| `results/summary.csv` | Average results for each workload and scheduling configuration |
+| `results/*.png` | Performance comparison graphs |
 
-Click "Run Simulation" to execute the selected algorithm
-View the Gantt chart showing process execution timeline
-Check the performance metrics displayed at the bottom
+## Results
 
+SJF produced the lowest average waiting and turnaround times for all three workloads. Round Robin with a quantum of 2 produced the lowest average response times, but also resulted in more context switches. FCFS and Round Robin with a quantum of 8 produced identical results for the short-burst workload because all processes could complete within one quantum.
 
-Analyze Results:
+The graphs and CSV files included in the repository provide the full results of the 1,500 simulations.
 
-Compare different algorithms by running simulations multiple times
-Observe how different parameters affect performance
+## Limitations
 
+The simulator assumes a single CPU, known CPU burst times and no I/O operations. Context switches are counted, but no additional execution time is assigned to them. Therefore, throughput is the same for the tested algorithms on a given workload. The results represent simulated scheduling behaviour rather than actual operating system performance.
 
+## Acknowledgements
 
-Implementation Details
-Core Classes
-Process Class
-Represents a process with attributes including:
+The original scheduling algorithms and GUI were developed by [Asmit03](https://github.com/Asmit03) and are available in the [original repository](https://github.com/Asmit03/CPU_Scheduler).
 
-Process ID
-Arrival time
-Burst time
-Priority
-Remaining time
-Completion time
-Waiting time
-Turnaround time
-Response time
-
-CPUScheduler Class
-Implements various scheduling algorithms:
-
-FCFS (First-Come-First-Serve)
-SJF (Shortest Job First) - both preemptive and non-preemptive
-Priority Scheduling - both preemptive and non-preemptive
-Round Robin with configurable time quantum
-
-CPUSchedulerApp Class
-Implements the GUI using Tkinter:
-
-Algorithm selection interface
-Process input form
-Process table
-Gantt chart visualization using Matplotlib
-Performance metrics display
-
-Algorithms Implementation
-
-FCFS: Processes are executed in order of arrival.
-SJF Non-preemptive: Selects the process with shortest burst time among arrived processes.
-SJF Preemptive (SRTF): Preempts current process if a new process arrives with shorter remaining time.
-Priority Non-preemptive: Selects the process with highest priority (lowest number) among arrived processes.
-Priority Preemptive: Preempts current process if a new process arrives with higher priority.
-Round Robin: Executes each process for a fixed time quantum in a cyclic manner.
-
-Data Flow
-The simulator follows this data flow:
-
-User inputs process details and algorithm parameters
-Process objects are created and stored
-Selected scheduling algorithm is executed
-Gantt chart and metrics are calculated
-Results are displayed visually
-![Screenshot 2025-04-18 215221](https://github.com/user-attachments/assets/18f9eeb4-decd-47f1-812c-afcc50f128ac)
-
-Contributing
-Contributions are welcome! Here are some ways you can contribute:
-
-Add new scheduling algorithms
-Improve the visualization
-Enhance the user interface
-Fix bugs or optimize performance
-
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
-Acknowledgments
-
-Inspired by operating system concepts and CPU scheduling principles
-Built with Python and Tkinter for educational purposes
+The original README identifies the project as MIT licensed, but the supplied repository does not contain a standalone LICENSE file. The license terms should be confirmed with the original author before public redistribution.
