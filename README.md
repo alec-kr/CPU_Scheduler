@@ -1,6 +1,6 @@
 # Comparison of CPU Scheduling Algorithms
 
-CIS 578 – Advanced Operating Systems  
+CIS 578 - Advanced Operating Systems  
 University of Michigan-Dearborn  
 Alec Ramdhan and Nehasai Kothapally
 
@@ -62,7 +62,7 @@ The original GUI supports FCFS, preemptive and non-preemptive SJF, preemptive an
 | --- | --- |
 | Processes per trial | 50 |
 | Trials per workload | 100 |
-| Arrival times | 0–100 time units |
+| Arrival times | 0-100 time units |
 | Short-burst workload | Burst times between 1 and 5 |
 | CPU-heavy workload | Burst times between 8 and 20 |
 | Mixed workload | Half short and half long bursts |
